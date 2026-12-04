@@ -1,6 +1,7 @@
 import {
   meta, verdict, externalAcademia, auburnAcademia, usenixPapers, usenixNote,
   soks, soksSynthesis, industry, directions, recommendation, contacts, plan, outreach,
+  neurips, directionsVerdict, readingList,
 } from "./data.js";
 
 const el = (html) => {
@@ -25,6 +26,8 @@ const sections = [
   { id: "contacts", n: "08", title: "Who to talk to" },
   { id: "plan", n: "09", title: "Two-week plan" },
   { id: "outreach", n: "10", title: "Outreach drafts" },
+  { id: "neurips", n: "11", title: "NeurIPS 2026 — who to meet" },
+  { id: "reading", n: "12", title: "Reading list" },
 ];
 
 /* ---------------- Nav ---------------- */
@@ -219,6 +222,58 @@ function renderOutreach() {
      <h3 style="margin-top:20px">External PhD student</h3>${mailBlock(outreach.external)}`);
 }
 
+function renderNeurips() {
+  const person = (p) => `<div class="card">
+      <h3>${esc(p.name)} <span class="affil">${esc(p.affil)}</span></h3>
+      <div class="field"><div class="label">Relevant work</div>${esc(p.paper)}</div>
+      <div class="field"><div class="label">Why / what to ask</div>${esc(p.why)}</div>
+      <div class="note">Schedule: ${esc(p.status)}</div>
+      <div class="links">${src(p.link)}</div>
+    </div>`;
+  const co = (c) => `<div class="card">
+      <h3>${esc(c.org)} <span class="affil">${esc(c.who)}</span></h3>
+      <div class="field"><div class="label">Talk / presence</div>${esc(c.talk)}</div>
+      <div class="field"><div class="label">Why / what to ask</div>${esc(c.why)}</div>
+      <div class="links">${src(c.link)}</div>
+    </div>`;
+  return sec("neurips", "11 · NeurIPS 2026 — who to meet",
+    "Atlanta satellite (Dec 9–13) — targets, not confirmed slots",
+    `<div class="callout">${esc(neurips.logistics)}</div>
+     <div class="gate"><strong>Read this first.</strong> ${esc(neurips.warning)}</div>
+     <div class="verdict-box"><strong>Anchor.</strong> ${esc(neurips.anchor)}</div>
+     <h3 style="margin-top:22px">1 · Academia — professors & PhD students</h3>
+     ${neurips.academia.map(person).join("")}
+     <h3 style="margin-top:22px">2 · Companies — who & why</h3>
+     ${neurips.company.map(co).join("")}
+     <div class="callout"><strong>How to turn this into a real schedule:</strong> ${esc(neurips.howToConfirm)}</div>`);
+}
+
+function renderReading() {
+  const v = directionsVerdict;
+  const ranked = v.ranked.map((r) => `<div class="card">
+      <h3>${esc(r.dir)} <span class="chip direct">${esc(r.call)}</span></h3>
+      <div class="body">${esc(r.why)}</div>
+    </div>`).join("");
+  const tiers = ["Essential", "Important", "Foundational (skim for the principle)", "Verify before adding"];
+  const items = tiers.map((t) => {
+    const rows = readingList.filter((p) => p.tier === t);
+    if (!rows.length) return "";
+    const cards = rows.map((p) => `<div class="card">
+        <h3>${esc(p.title)}</h3>
+        <div class="affil muted">${esc(p.authors)} · ${esc(p.venue)} · <b>${esc(p.direction)}</b></div>
+        <div class="body">${esc(p.why)}</div>
+        <div class="links">${p.link ? src(p.link) : '<span class="muted" style="font-size:13px">no verified link — confirm citation</span>'}</div>
+      </div>`).join("");
+    return `<h3 style="margin-top:22px">${esc(t)}</h3>${cards}`;
+  }).join("");
+  return sec("reading", "12 · Reading list (filtered)",
+    "Your three directions, ranked — and the papers tiered by priority",
+    `<div class="verdict-box">${esc(v.intro)}</div>
+     ${ranked}
+     <div class="gate"><strong>Next step.</strong> ${esc(v.nextStep)}</div>
+     ${items}`);
+}
+
 /* ---------------- Mount ---------------- */
 function render() {
   renderNav();
@@ -226,7 +281,7 @@ function render() {
   app.innerHTML =
     renderVerdict() + renderExternal() + renderAuburn() + renderUsenix() +
     renderSoks() + renderIndustry() + renderDirections() + renderRecommendation() +
-    renderContacts() + renderPlan() + renderOutreach();
+    renderContacts() + renderPlan() + renderOutreach() + renderNeurips() + renderReading();
 
   // copy buttons
   app.querySelectorAll(".copy").forEach((b) =>

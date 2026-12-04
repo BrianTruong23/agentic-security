@@ -22,6 +22,19 @@ npm run dev
 Build a static copy with `npm run build` (output in `dist/`), preview it on the
 network with `npm run preview`.
 
+## Deploy to GitHub Pages
+
+Live target: **https://briantruong23.github.io/agentic-security/**
+
+Deployment is automated via `.github/workflows/deploy.yml` (build with Vite →
+publish to Pages) on every push to `main`. One-time setup in the GitHub repo:
+
+> **Settings → Pages → Build and deployment → Source: "GitHub Actions"**
+
+After that, each push to `main` rebuilds and redeploys. The Vite `base` is set to
+`/agentic-security/` for builds only, so the project-site URL resolves correctly
+while `npm run dev` stays at `/`.
+
 ## What's inside
 
 | File | Purpose |

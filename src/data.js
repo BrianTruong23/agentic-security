@@ -437,6 +437,197 @@ export const plan = {
   },
 };
 
+export const neurips = {
+  logistics:
+    "NeurIPS 2026 is multi-site: Sydney (main, Dec 6–12), Atlanta (satellite, Dec 9–13), Paris (satellite, Dec 9–13). Atlanta venue: Georgia World Congress Center [third-party source — verify on neurips.cc]. Only 3 of the 13 distinguished invited talks are in Atlanta and that lineup is not yet confirmed in public sources.",
+  warning:
+    "IMPORTANT: a paper being 'NeurIPS 2026' does NOT tell you which site it presents at, and per-poster dates/times/rooms are not public yet. Treat every name below as a TARGET to find, not a confirmed Atlanta slot. Confirm each one on the NeurIPS 2026 virtual program (per-paper page) and the Whova app once released. Do not plan around a time I did not give you — I did not give you any, on purpose.",
+  anchor:
+    "Your single best target is the workshop 'Agents in the Wild: Safety, Security, and Beyond (AIWILD)' — the agent-security crowd congregates there. Confirm whether it runs in Atlanta, Sydney, or hybrid before booking travel.",
+  academia: [
+    {
+      name: "Dawn Song (+ PhD student Juhee Kim)",
+      affil: "UC Berkeley (Kim: Berkeley / Seoul National Univ)",
+      paper: "Authors of the SoK you just read ('Attack and Defense Landscape of Agentic AI Systems', USENIX Sec '26).",
+      why: "Talk to Juhee Kim first — a PhD student is far more approachable than Dawn Song and co-wrote the exact map you are orienting by. Ask which of the SoK's open problems she thinks is most under-attacked.",
+      status: "Confirm Berkeley group's NeurIPS 2026 presence/site in the program.",
+      link: "https://www.usenix.org/conference/usenixsecurity26/presentation/kim-juhee-agentic",
+    },
+    {
+      name: "Sahar Abdelnabi & Eugene Bagdasarian",
+      affil: "[confirm — Abdelnabi: CISPA/Microsoft lineage; Bagdasarian: UMass Amherst / Google]",
+      paper: "'AI Agents May Always Fall for Prompt Injections' — appears to be NeurIPS 2026 main-conference.",
+      why: "Abdelnabi co-defined indirect prompt injection; Bagdasarian works on agent privacy / information flow — directly your IFC anchor. A main-conference poster is the best place to catch them.",
+      status: "Find the poster in the main program (site TBD). Code repo confirms NeurIPS 2026.",
+      link: "https://github.com/compass-group-tue/prompt_injections_so_back",
+    },
+    {
+      name: "Wenbo Guo",
+      affil: "UC Santa Barbara (assistant professor)",
+      paper: "SoK co-author; works on agent security + RL-based attacks/defenses.",
+      why: "Junior faculty, approachable, and actively taking students/collaborators. Good person to ask the 'is this feasible in a small lab?' question (your criterion 3).",
+      status: "Confirm presence/site; likely reachable at the AIWILD workshop.",
+      link: "https://www.usenix.org/conference/usenixsecurity26/presentation/kim-juhee-agentic",
+    },
+    {
+      name: "Authors of 'The Surface You Test Is Not the Surface That Breaks'",
+      affil: "[see arXiv 2605.30454] — NeurIPS 2026 AIWILD workshop",
+      paper: "AgentDojo across 13 LLMs: injection robustness depends on WHERE the payload enters (tool output vs tool description).",
+      why: "This IS your channel-coverage gap (§04, RQ2), already half-built. PhD-student authors at a workshop = the easiest, highest-overlap conversation at the whole conference. Start here.",
+      status: "Workshop paper — find the AIWILD poster/talk slot.",
+      link: "https://arxiv.org/abs/2605.30454",
+    },
+    {
+      name: "Authors of AgentCap",
+      affil: "[see arXiv 2611.00729] — NeurIPS 2026 'Agents in the Wild' workshop (non-archival)",
+      paper: "Capability-based runtime authorization mediating every tool call through an MCP wrapper.",
+      why: "Directly your dynamic-access-control direction, implemented. Ask what their authorization layer can and cannot decide at the tool-call boundary.",
+      status: "Workshop paper — find it at AIWILD.",
+      link: "https://arxiv.org/abs/2611.00729",
+    },
+  ],
+  company: [
+    {
+      org: "Anthropic",
+      who: "Nicholas Carlini (adversarial robustness / red-teaming)",
+      talk: "Listed as a TENTATIVE panelist at the APAI workshop (authenticity/provenance of generative AI).",
+      why: "Red-teaming is how you would attack your own enforcer; Anthropic also ships the sandbox-runtime in §05. Ask how they decide a guardrail actually held. Tentative — confirm he attends.",
+      link: "https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/",
+    },
+    {
+      org: "Google DeepMind / Google Research",
+      who: "CaMeL team (control/data separation); Joëlle Barral keynotes GlobalSouthAI (Paris)",
+      talk: "DeepMind researchers appear across workshops; Barral keynote is in Paris, not Atlanta.",
+      why: "CaMeL is your privilege-separation flagship (§04/reading list). If any CaMeL author is on-site, ask about the utility/latency cost they flagged as unresolved.",
+      link: "https://github.com/google-research/camel-prompt-injection",
+    },
+    {
+      org: "Invariant Labs (ETH bridge)",
+      who: "Luca Beurer-Kellner / Marc Fischer (AgentDojo + design-patterns co-authors)",
+      talk: "No confirmed NeurIPS 2026 talk found — but they are the clearest academia↔industry bridge and often at agent-security venues.",
+      why: "They own AgentDojo, which your benchmark extends. Ask whether their guardrails emit anything an auditor could read as an explanation (your RQ3).",
+      link: "https://arxiv.org/html/2506.08837v1",
+    },
+    {
+      org: "Meta (FAIR / GenAI)",
+      who: "LlamaFirewall team",
+      talk: "No confirmed Atlanta talk located — check the expo/booth list (note: sources say no expo talks in Atlanta/Paris).",
+      why: "LlamaFirewall's experimental 'audit the reasoning' alignment checks are exactly your explainability question at production scale. Worth finding if present.",
+      link: "https://ai.meta.com/research/publications/llamafirewall-an-open-source-guardrail-system-for-building-secure-ai-agents/",
+    },
+  ],
+  howToConfirm:
+    "Build your actual schedule from: (1) neurips.cc/Conferences/2026 for the per-site invited-speaker list and venue; (2) each paper's NeurIPS virtual page for its poster session date/time/board; (3) the Whova app (released ~1 week before) for room-level detail and to DM authors; (4) the AIWILD workshop site for its own agenda. Message authors to meet BEFORE the day — posters are 2 hours and crowded.",
+};
+
+export const directionsVerdict = {
+  intro:
+    "Your three directions (dynamic access control, information-flow tracking, privilege separation) are exactly the mechanism families a runtime enforcer is built from — they are good, and they line up with the benchmark direction in §06/07: those mechanisms are the 'what to measure.' My filter: anchor on ONE for depth, use the others as framing.",
+  ranked: [
+    {
+      dir: "Information-Flow Tracking",
+      call: "ANCHOR HERE.",
+      why: "Deepest for a PhD (decades of IFC theory to stand on), active agent work (AttriGuard, Make Agent Defeat Agent, Ghost in the Agent), and it is your explainability strength in disguise — a flow trace IS an explanation of why data moved. Highest novelty-per-effort for you.",
+    },
+    {
+      dir: "Dynamic Access Control",
+      call: "KEEP as the application lens.",
+      why: "Very industry-relevant and clearly under-defended — FragFuse bypasses current access control 86% of the time, so the gap is real. But it is partly an attack-of-the-week space; treat it as where your IFC work gets applied and evaluated, not the core theory.",
+    },
+    {
+      dir: "Privilege Separation",
+      call: "LONGER-TERM / architectural frame.",
+      why: "CaMeL is the flagship, but agent-specific work is thin and it is build-heavy (you must ship an architecture). Highest systems risk for a first paper — this is Direction C from §06. Pursue with AU-CAICE / Yazhou Tu support, not solo first.",
+    },
+  ],
+  nextStep:
+    "Your three-criteria screen (interest / explored-ness / lab feasibility) is sound. One refinement: for each paper, extract a fixed 4-tuple — (threat model, enforcement point, what it MEASURES, what it does NOT measure). The 'does not measure' column is where your first contribution lives, and it makes the papers comparable instead of a pile of summaries.",
+};
+
+export const readingList = [
+  {
+    tier: "Essential",
+    title: "SoK: Attack and Defense Landscape of Agentic AI Systems",
+    authors: "Juhee Kim, Wenbo Guo, Dawn Song",
+    venue: "USENIX Security 2026",
+    direction: "Orientation",
+    why: "The field map — 7 design dimensions, attacks by adversary/vector, defenses. Read FIRST; it is the paper your own framing must position against. High pedigree (Dawn Song).",
+    link: "https://www.usenix.org/conference/usenixsecurity26/presentation/kim-juhee-agentic",
+  },
+  {
+    tier: "Essential",
+    title: "Defeating Prompt Injections by Design (CaMeL)",
+    authors: "Google DeepMind / Google Research",
+    venue: "arXiv 2503.18813, 2025",
+    direction: "Privilege separation",
+    why: "The flagship control/data-separation design; the baseline every defense now compares against. Note the authors' own caveats (incomplete; slower than filters).",
+    link: "https://arxiv.org/pdf/2503.18813",
+  },
+  {
+    tier: "Essential",
+    title: "Make Agent Defeat Agent: Automatic Detection of Taint-Style Vulnerabilities in LLM-based Agents",
+    authors: "Fengyu Liu, Yuan Zhang, et al.",
+    venue: "USENIX Security 2025 (pp. 3767–3786)",
+    direction: "Information-flow tracking",
+    why: "Taint analysis for agents — the IFC direction done as program analysis. Closest to your benchmark/analysis strengths; a concrete method you can extend.",
+    link: "https://www.usenix.org/conference/usenixsecurity25/presentation/liu-fengyu",
+  },
+  {
+    tier: "Essential",
+    title: "AttriGuard: Defeating Indirect Prompt Injection via Causal Attribution of Tool Invocations",
+    authors: "Yu He, et al.",
+    venue: "USENIX Security 2026",
+    direction: "Information-flow tracking",
+    why: "Runtime IFC-style defense via attribution over tool calls. Ask while reading: is the attribution auditable to a human? (That is your RQ3.)",
+    link: "https://www.usenix.org/system/files/usenixsecurity26-he-yu.pdf",
+  },
+  {
+    tier: "Important",
+    title: "FragFuse: Bypassing Access Control of LLM Agents via Memory-Based Query Fragmentation and Fusion",
+    authors: "Rao, et al.",
+    venue: "USENIX Security 2026 (arXiv 2606.15609)",
+    direction: "Dynamic access control (attack)",
+    why: "Read as 'why current access control fails' — 86.3% bypass by splitting prohibited content across memory. Also proves the memory-write channel gap from §04.",
+    link: "https://arxiv.org/abs/2606.15609",
+  },
+  {
+    tier: "Important",
+    title: "Ghost in the Agent: Redefining Information Flow Tracking for LLM Agents",
+    authors: "(see arXiv)",
+    venue: "arXiv 2604.23374, 2026",
+    direction: "Information-flow tracking",
+    why: "NOT on your list — add it. Rethinks IFT specifically for agents; central to the direction I'd anchor on.",
+    link: "https://arxiv.org/abs/2604.23374",
+  },
+  {
+    tier: "Foundational (skim for the principle)",
+    title: "Dorami: Privilege Separating Security Monitor on RISC-V TEEs",
+    authors: "Mark Kuhne, Stavros Volos, Shweta Shinde",
+    venue: "USENIX Security 2025",
+    direction: "Privilege separation (systems analogy)",
+    why: "NOT an agent paper — it is RISC-V TEE systems security. Read it as the rigor bar for what 'privilege separation' means, then ask what an agent runtime can and cannot match. Don't over-invest.",
+    link: "https://www.usenix.org/conference/usenixsecurity25/presentation/kuhne",
+  },
+  {
+    tier: "Verify before adding",
+    title: "PatchWeaver",
+    authors: "—",
+    venue: "listed as USENIX Security 2026 — UNCONFIRMED",
+    direction: "Dynamic access control",
+    why: "I could not find this paper in any index. Check the exact title/citation in the SoK's reference list before spending time on it.",
+    link: "",
+  },
+  {
+    tier: "Verify before adding",
+    title: "Secpoline",
+    authors: "—",
+    venue: "listed as USENIX Security 2026 — UNCONFIRMED",
+    direction: "Privilege separation",
+    why: "No index hit — likely a misremembered title. Possible intended paper: 'Separation of Duties for Privileged LLM Agents' (arXiv 2609.38224). Confirm before citing.",
+    link: "",
+  },
+];
+
 export const outreach = {
   auburn: {
     to: "Prof. Anh Nguyen (Auburn CSSE)",
