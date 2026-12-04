@@ -1,0 +1,15 @@
+{
+  "name": "single-agent-security-brief",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website displaying a sourced research-direction brief on single-agent AI security.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
